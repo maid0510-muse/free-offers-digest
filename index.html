@@ -6,31 +6,49 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>免費優惠活動整理</title>
 <style>
-  :root { color-scheme: light dark; --border:#8886; --muted:#888; --accent:#2f6fed; }
+  :root { color-scheme: light dark; --border:#8886; --muted:#888; --accent:#2f6fed; --warn:#d97706; --bad:#dc2626; --ok:#16a34a; --row-alt:#8881; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, "Noto Sans TC", sans-serif; line-height:1.5; }
   header { padding:16px 20px 8px; max-width:1680px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 4px; }
   .conclusion { color:var(--muted); font-size:14px; }
+  .stats { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0; }
+  .chip { border:1px solid var(--border); border-radius:999px; padding:2px 12px; font-size:13px; }
+  .chip b { font-size:15px; }
+  .chip.warn { border-color:var(--warn); color:var(--warn); }
+  .chip.bad { border-color:var(--bad); color:var(--bad); }
   .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0; align-items:center; }
   button { font:inherit; font-size:14px; padding:4px 12px; border:1px solid var(--border); border-radius:6px; background:transparent; color:inherit; cursor:pointer; }
-  button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:700; }
+  input[type="search"] { font:inherit; font-size:14px; padding:4px 10px; border:1px solid var(--border); border-radius:6px; background:transparent; color:inherit; }
   #status { font-size:13px; color:var(--muted); }
   main { padding:8px 20px 40px; width:100%; max-width:1680px; margin:0 auto; overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { border:1px solid var(--border); padding:5px 7px; text-align:left; vertical-align:top; }
-  th { white-space:nowrap; }
-  td a { color:var(--accent); }
+  th, td { border:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+  thead th { position:sticky; top:0; background:Canvas; white-space:nowrap; z-index:1; }
+  tbody tr:nth-child(even) { background:var(--row-alt); }
+  td a { color:var(--accent); text-decoration:none; }
+  td a:hover { text-decoration:underline; }
+  .name { font-weight:600; min-width:180px; }
+  .sub { color:var(--muted); font-size:12px; font-weight:400; }
+  .badge { display:inline-block; border-radius:4px; padding:0 6px; font-size:12px; border:1px solid var(--border); white-space:nowrap; }
+  .badge.draw { color:var(--accent); border-color:var(--accent); }
+  .badge.coupon { color:var(--ok); border-color:var(--ok); }
+  .badge.urgent { color:var(--bad); border-color:var(--bad); font-weight:700; }
+  .badge.soon { color:var(--warn); border-color:var(--warn); }
+  .badge.today { color:var(--bad); border-color:var(--bad); font-weight:700; }
+  .dates { white-space:nowrap; font-size:13px; }
   select, input[type="date"], input[type="text"] { font:inherit; font-size:13px; max-width:100%; }
-  .note-blank { font-weight:700; }
+  select.note-blank { font-weight:700; border-color:var(--warn); }
+  select.note-repeat { border-color:var(--accent); }
+  .empty { color:var(--muted); padding:24px 0; }
   @media (max-width:720px) {
     header, main { padding-left:12px; padding-right:12px; }
     table, tbody, tr, td { display:block; }
     thead { display:none; }
-    tr { border:1px solid var(--border); margin-bottom:10px; padding:4px 0; }
+    tr { border:1px solid var(--border); margin-bottom:10px; padding:6px 0; }
     td { border:none; padding:3px 10px; }
-    td.name { font-weight:700; }
-    td.meta { display:inline-block; color:var(--muted); font-size:13px; padding-right:0; }
+    .name { min-width:0; }
   }
 </style>
 </head>
@@ -38,8 +56,15 @@
 <header>
   <h1>免費優惠活動整理</h1>
   <div class="conclusion" id="conclusion">載入中…</div>
-  <div class="toolbar">
+  <div class="stats" id="stats"></div>
+  <div class="toolbar" id="filters">
+    <button data-filter="all" aria-pressed="true">全部</button>
+    <button data-filter="待處理" aria-pressed="false">待處理</button>
+    <button data-filter="重複" aria-pressed="false">重複</button>
+    <button data-filter="抽獎" aria-pressed="false">抽獎</button>
+    <button data-filter="優惠券" aria-pressed="false">優惠券</button>
     <button id="toggleHidden" aria-pressed="false">顯示略過／銘謝惠顧</button>
+    <input type="search" id="search" placeholder="搜尋活動、主辦、獎品">
     <button id="setToken">設定編輯權杖</button>
     <span id="tokenBox" hidden><input type="password" id="tokenInput" placeholder="貼上權杖" size="28"> <button id="saveToken">儲存權杖</button></span>
     <span id="status"></span>
@@ -50,40 +75,79 @@
 const REPO = "maid0510-muse/free-offers-digest";
 const NOTE_ORDER = {"":1,"重複":2,"尚未開始":3,"已參加":4,"略過":5,"銘謝惠顧":6};
 const NOTES = ["","重複","已參加","略過","銘謝惠顧"];
-let data = null, showHidden = false;
+let data = null, showHidden = false, filter = "all", query = "";
 const statusEl = document.getElementById("status");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const noteOf = it => (it.note || []).find(n => n !== "尚未開始") || ((it.note || []).includes("尚未開始") ? "尚未開始" : "");
+const todayStr = () => new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Taipei"});
+function daysLeft(dateStr) {
+  if (!dateStr) return null;
+  return Math.round((new Date(dateStr + "T00:00:00+08:00") - new Date(todayStr() + "T00:00:00+08:00")) / 86400000);
+}
+function deadlineBadge(it) {
+  const d = daysLeft(it.end_date);
+  if (d === null) return "";
+  if (d < 0) return `<span class="badge">已截止</span>`;
+  if (d === 0) return `<span class="badge urgent">今天截止</span>`;
+  if (d <= 3) return `<span class="badge soon">剩 ${d} 天</span>`;
+  return `<span class="badge">剩 ${d} 天</span>`;
+}
+function eventBadge(it) {
+  const dateVal = it.type === "抽獎" ? it.draw_date : it.expiry_date;
+  if (dateVal !== todayStr()) return "";
+  return `<span class="badge today">${it.type === "抽獎" ? "今日開獎" : "今日到期"}</span>`;
+}
 function sortItems(items) {
   return [...items].sort((a,b) =>
     (NOTE_ORDER[noteOf(a)] - NOTE_ORDER[noteOf(b)]) ||
-    String(b.start_date||"").localeCompare(String(a.start_date||"")) ||
-    String(b.end_date||"").localeCompare(String(a.end_date||"")));
+    String(a.end_date||"9999").localeCompare(String(b.end_date||"9999")) ||
+    String(b.start_date||"").localeCompare(String(a.start_date||"")));
+}
+function visible(it) {
+  const note = noteOf(it);
+  if (!showHidden && ["略過","銘謝惠顧"].includes(note)) return false;
+  if (filter === "待處理" && note !== "") return false;
+  if (filter === "重複" && note !== "重複") return false;
+  if ((filter === "抽獎" || filter === "優惠券") && it.type !== filter) return false;
+  if (query && !`${it.name} ${it.content||""} ${it.prize||""}`.toLowerCase().includes(query)) return false;
+  return true;
 }
 function render() {
-  const items = sortItems(data.items).filter(it => showHidden || !["略過","銘謝惠顧"].includes(noteOf(it)));
-  const draws = data.items.filter(i => i.type === "抽獎").length;
+  const all = data.items, today = todayStr();
+  const draws = all.filter(i => i.type === "抽獎").length;
+  const blank = all.filter(i => noteOf(i) === "").length;
+  const repeat = all.filter(i => noteOf(i) === "重複").length;
+  const todayDraw = all.filter(i => i.type === "抽獎" && i.draw_date === today && !["略過","銘謝惠顧"].includes(noteOf(i))).length;
+  const soon = all.filter(i => { const d = daysLeft(i.end_date); return d !== null && d >= 0 && d <= 3 && ["","重複"].includes(noteOf(i)); }).length;
   document.getElementById("conclusion").textContent =
-    `共 ${data.items.length} 項（抽獎 ${draws}、優惠券 ${data.items.length - draws}），最後更新 ${data.updated || ""}`;
+    `共 ${all.length} 項（抽獎 ${draws}、優惠券 ${all.length - draws}），最後更新 ${data.updated || ""}`;
+  document.getElementById("stats").innerHTML =
+    `<span class="chip${blank ? " warn" : ""}">待處理 <b>${blank}</b></span>` +
+    `<span class="chip">重複 <b>${repeat}</b></span>` +
+    `<span class="chip${todayDraw ? " bad" : ""}">今日開獎 <b>${todayDraw}</b></span>` +
+    `<span class="chip${soon ? " warn" : ""}">3 天內截止 <b>${soon}</b></span>`;
+  const items = sortItems(all).filter(visible);
+  if (!items.length) { document.getElementById("content").innerHTML = `<div class="empty">沒有符合條件的項目</div>`; return; }
   const rows = items.map(it => {
     const note = noteOf(it);
     const dateVal = it.type === "抽獎" ? (it.draw_date || "") : (it.expiry_date || "");
     const method = it.type === "抽獎" ? (it.draw_method || "") : (it.claim_method || "");
     const opts = NOTES.map(n => `<option value="${n}"${n === note ? " selected" : ""}>${n || "未註記"}</option>`).join("");
+    const [host, ...rest] = String(it.name).split("｜");
+    const title = rest.length ? rest.join("｜") : host;
     return `<tr data-id="${esc(it.id)}">
-      <td class="name">${esc(it.name)}</td>
-      <td class="meta">${esc(it.type)}</td>
-      <td class="meta">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">活動頁面</a>` : "—"}</td>
-      <td class="meta">${esc(it.start_date || "—")} ~ ${esc(it.end_date || "—")}</td>
-      <td><input type="date" class="f-date" value="${esc(dateVal)}"></td>
-      <td><input type="text" class="f-method" value="${esc(method)}" placeholder="${it.type === "抽獎" ? "公布方式" : "領取方式"}"></td>
+      <td class="name">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}
+        <div class="sub">${rest.length ? esc(host) + "　" : ""}<span class="badge ${it.type === "抽獎" ? "draw" : "coupon"}">${esc(it.type)}</span> ${deadlineBadge(it)} ${eventBadge(it)}</div></td>
+      <td class="dates">${esc(it.start_date || "—")}<br>~ ${esc(it.end_date || "—")}</td>
       <td>${esc(it.content || "")}</td>
       <td>${esc(it.prize || "")}</td>
-      <td><select class="f-note${note ? "" : " note-blank"}">${note === "尚未開始" ? `<option selected>尚未開始</option>` : ""}${opts}</select></td>
+      <td class="dates"><input type="date" class="f-date" value="${esc(dateVal)}"><br>
+        <input type="text" class="f-method" value="${esc(method)}" placeholder="${it.type === "抽獎" ? "公布方式" : "領取方式"}" size="12"></td>
+      <td><select class="f-note${note === "" ? " note-blank" : note === "重複" ? " note-repeat" : ""}">${note === "尚未開始" ? `<option selected>尚未開始</option>` : ""}${opts}</select></td>
     </tr>`;
   }).join("");
   document.getElementById("content").innerHTML =
-    `<table><thead><tr><th>項目</th><th>類型</th><th>來源</th><th>開始 ~ 截止</th><th>公布／到期</th><th>公布／領取方式</th><th>活動內容</th><th>獎品／優惠</th><th>註記</th></tr></thead><tbody>${rows}</tbody></table>`;
+    `<table><thead><tr><th>項目</th><th>開始 ~ 截止</th><th>活動內容</th><th>獎品／優惠</th><th>公布／到期・方式</th><th>註記</th></tr></thead><tbody>${rows}</tbody></table>`;
   for (const tr of document.querySelectorAll("tr[data-id]")) {
     tr.querySelector(".f-note").addEventListener("change", e => save(tr.dataset.id, {note: e.target.value}));
     tr.querySelector(".f-date").addEventListener("change", e => save(tr.dataset.id, {date: e.target.value}));
@@ -110,6 +174,15 @@ async function save(id, change) {
     render();
   } catch (e) { statusEl.textContent = `儲存失敗（${e.message}），請確認權杖`; }
 }
+for (const btn of document.querySelectorAll("#filters button[data-filter]")) {
+  btn.addEventListener("click", () => {
+    filter = btn.dataset.filter;
+    for (const b of document.querySelectorAll("#filters button[data-filter]"))
+      b.setAttribute("aria-pressed", b === btn);
+    render();
+  });
+}
+document.getElementById("search").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
 document.getElementById("toggleHidden").addEventListener("click", e => {
   showHidden = !showHidden;
   e.target.setAttribute("aria-pressed", showHidden);
