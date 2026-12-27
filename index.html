@@ -41,6 +41,7 @@
   <div class="toolbar">
     <button id="toggleHidden" aria-pressed="false">顯示略過／銘謝惠顧</button>
     <button id="setToken">設定編輯權杖</button>
+    <span id="tokenBox" hidden><input type="password" id="tokenInput" placeholder="貼上權杖" size="28"> <button id="saveToken">儲存權杖</button></span>
     <span id="status"></span>
   </div>
 </header>
@@ -115,8 +116,12 @@ document.getElementById("toggleHidden").addEventListener("click", e => {
   render();
 });
 document.getElementById("setToken").addEventListener("click", () => {
-  const t = prompt("貼上 GitHub 細粒度權杖（只限本 repo、Contents 讀寫），存在此裝置瀏覽器：", "");
-  if (t) { localStorage.setItem("gh_token", t.trim()); statusEl.textContent = "權杖已設定"; }
+  document.getElementById("tokenBox").hidden = false;
+  document.getElementById("tokenInput").focus();
+});
+document.getElementById("saveToken").addEventListener("click", () => {
+  const t = document.getElementById("tokenInput").value.trim();
+  if (t) { localStorage.setItem("gh_token", t); document.getElementById("tokenBox").hidden = true; statusEl.textContent = "權杖已設定"; }
 });
 fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => { data = d; render(); })
   .catch(() => { document.getElementById("conclusion").textContent = "資料載入失敗"; });
