@@ -66,7 +66,7 @@
     <button data-filter="優惠券" aria-pressed="false">優惠券</button>
     <button id="toggleHidden" aria-pressed="false">顯示略過／銘謝惠顧</button>
     <input type="search" id="search" placeholder="搜尋活動、主辦、獎品">
-    <button id="setToken">設定編輯權杖</button>
+    <button id="setToken" hidden>設定編輯權杖</button>
     <span id="tokenBox" hidden><input type="password" id="tokenInput" placeholder="貼上權杖" size="28"> <button id="saveToken">儲存權杖</button></span>
     <span id="status"></span>
   </div>
@@ -153,7 +153,7 @@ function render() {
 }
 async function save(id, change) {
   const token = localStorage.getItem("gh_token");
-  if (!token) { statusEl.textContent = "尚未設定編輯權杖，修改未儲存"; return; }
+  if (!token) { statusEl.textContent = "修改未儲存"; return; }
   const it = data.items.find(i => i.id === id);
   if ("note" in change) it.note = change.note ? [change.note] : [];
   statusEl.textContent = "儲存中…";
@@ -167,7 +167,7 @@ async function save(id, change) {
     if (!res.ok) throw new Error(res.status);
     statusEl.textContent = "已儲存，站台約一分鐘後更新";
     render();
-  } catch (e) { statusEl.textContent = `儲存失敗（${e.message}），請確認權杖`; }
+  } catch (e) { statusEl.textContent = `儲存失敗（${e.message}）`; }
 }
 for (const btn of document.querySelectorAll("#filters button[data-filter]")) {
   btn.addEventListener("click", () => {
@@ -183,6 +183,7 @@ document.getElementById("toggleHidden").addEventListener("click", e => {
   e.target.setAttribute("aria-pressed", showHidden);
   render();
 });
+if (new URLSearchParams(location.search).has("edit")) document.getElementById("setToken").hidden = false;
 document.getElementById("setToken").addEventListener("click", () => {
   document.getElementById("tokenBox").hidden = false;
   document.getElementById("tokenInput").focus();
