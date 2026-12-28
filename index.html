@@ -153,14 +153,14 @@ function render() {
     return `<tr data-id="${esc(it.id)}">
       <td class="name">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}
         ${rest.length ? `<div class="sub">${esc(host)}</div>` : ""}<div class="sub"><span class="badge ${it.type === "抽獎" ? "draw" : "coupon"}">${esc(it.type)}</span> ${deadlineBadge(it)} ${eventBadge(it)}</div></td>
-      <td class="dates">${[it.start_date, it.end_date].filter(Boolean).map(esc).join("<br>")}</td>
+      <td class="dates">${[it.start_date, it.end_date, dateVal].filter(Boolean).map(esc).join("<br>")}</td>
       <td><div>${esc(it.content || "")}</div><div class="prize">${esc(it.prize || "")}</div></td>
-      <td class="dates">${dateVal ? esc(dateVal) + "<br>" : ""}${esc(method)}</td>
+      <td>${esc(method)}</td>
       <td><select class="f-note${note === "" ? " note-blank" : note === "重複" ? " note-repeat" : ""}">${note === "尚未開始" ? `<option selected>尚未開始</option>` : ""}${opts}</select></td>
     </tr>`;
   }).join("");
   document.getElementById("content").innerHTML =
-    `<table><colgroup><col style="width:22%"><col style="width:8%"><col style="width:43%"><col style="width:20%"><col style="width:7%"></colgroup><thead><tr><th>項目</th><th>開始<br>截止</th><th>活動內容<br>獎品／優惠</th><th>公布／到期・方式</th><th>註記</th></tr></thead><tbody>${rows}</tbody></table>`;
+    `<table><colgroup><col style="width:22%"><col style="width:8%"><col style="width:43%"><col style="width:20%"><col style="width:7%"></colgroup><thead><tr><th>項目</th><th>開始<br>截止<br>公布／到期</th><th>活動內容<br>獎品／優惠</th><th>公布／領取方式</th><th>註記</th></tr></thead><tbody>${rows}</tbody></table>`;
   for (const tr of document.querySelectorAll("tr[data-id]")) {
     tr.querySelector(".f-note").addEventListener("change", e => save(tr.dataset.id, {note: e.target.value}));
   }
