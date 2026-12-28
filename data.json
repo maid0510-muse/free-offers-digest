@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-28 06:54",
+ "updated": "2026-12-28 10:56",
  "items": [
-  {
-   "id": "eztravel-1212-hotel",
-   "name": "ezTravel 易遊網｜1212年終慶 FB留言抽住宿券",
-   "type": "抽獎",
-   "url": "https://facebook.com/100064538540589/posts/pfbid0hZHiaQPFSzS1qDiZXwPA92CfGw2LWRYMSF4ZXN9XNbUHNwbH2jmYchB6izCtsuehl/",
-   "start_date": "2026-12-11",
-   "end_date": "2026-12-17",
-   "draw_date": "2026-12-27",
-   "expiry_date": null,
-   "draw_method": "活動結束後10天內抽出",
-   "claim_method": "",
-   "content": "追蹤易遊網粉專並按讚貼文，標記1位旅遊夥伴，留言回答最想搶哪家航空一口價；可重複留言，但須標記不同好友。",
-   "prize": "萬豪集團然一酒店住宿券（名額未明確註明）",
-   "note": [
-    "略過"
-   ]
-  },
   {
    "id": "hpa-meat-battle",
    "name": "國民健康署｜肉肉爭奪戰 LINE答題抽獎",
@@ -325,23 +308,6 @@
    ]
   },
   {
-   "id": "matsu-crossyear-share",
-   "name": "連江縣交通旅遊局 馬祖卡蹓趣｜跨年Chill晚會暖身分享抽好禮",
-   "type": "抽獎",
-   "url": "https://www.matsu-news.gov.tw/news/article/246820",
-   "start_date": "2026-12-12",
-   "end_date": "2026-12-26",
-   "draw_date": "2026-12-27",
-   "expiry_date": null,
-   "draw_method": "Facebook粉專公布",
-   "claim_method": "",
-   "content": "按讚並追蹤「馬祖卡蹓趣」臉書粉專，公開分享指定活動貼文並標註3位好友，於貼文下方留言通關密語「2026 馬祖跨年 Chill」。中獎者須於2027/01/02 17:00前私訊小編領獎。",
-   "prize": "人因科技藍牙通話腕錶2名、Philips飛利浦無線藍牙耳機2名、藍牙喇叭鬧鐘4名",
-   "note": [
-    "略過"
-   ]
-  },
-  {
    "id": "funit-car-free-travel",
    "name": "好好玩FUNIT｜#無車旅行曬照週週抽禮券",
    "type": "抽獎",
@@ -441,23 +407,6 @@
    "prize": "精緻的禮物，共10名",
    "note": [
     "已參加"
-   ]
-  },
-  {
-   "id": "uniprosperity-newyear-wheel",
-   "name": "萬家福 樂家康｜跨年迎新 抽出好彩頭 APP輪盤抽獎",
-   "type": "抽獎",
-   "url": "https://www.uni-prosperity.com.tw/2026-new-years-eve-lucky-draw/",
-   "start_date": "2026-12-25",
-   "end_date": "2026-12-27",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "APP輪盤即時顯示結果",
-   "claim_method": "",
-   "content": "下載萬家福APP、登入行動卡會員並完成萬家福錢包開通，活動期間每日於APP參加輪盤抽獎1次；獎項為指定商品電子優惠券，僅限萬家福量販店購買對應商品時結帳使用，使用期限2026/12/25－2027/01/19，每日數量有限、送完為止。",
-   "prize": "指定商品電子優惠券（優惠價69－239元，7種商品三日限量共22,500份）",
-   "note": [
-    "略過"
    ]
   },
   {
