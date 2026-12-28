@@ -10,9 +10,10 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, "Noto Sans TC", sans-serif; line-height:1.5; }
   header { padding:16px 20px 8px; max-width:1680px; margin:0 auto; }
-  h1 { font-size:20px; margin:0 0 4px; }
+  .headrow { display:flex; gap:14px; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; }
+  h1 { font-size:20px; margin:0; }
   .conclusion { color:var(--muted); font-size:14px; }
-  .stats { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0; }
+  .stats { display:flex; gap:8px; flex-wrap:nowrap; }
   .chip { border:1px solid var(--border); border-radius:999px; padding:2px 12px; font-size:13px; }
   .chip b { font-size:15px; }
   .chip.warn { border-color:var(--warn); color:var(--warn); }
@@ -55,9 +56,11 @@
 </head>
 <body>
 <header>
-  <h1>免費優惠活動整理</h1>
-  <div class="conclusion" id="conclusion">載入中…</div>
-  <div class="stats" id="stats"></div>
+  <div class="headrow">
+    <h1>免費優惠活動整理</h1>
+    <div class="conclusion" id="conclusion">載入中…</div>
+    <div class="stats" id="stats"></div>
+  </div>
   <div class="toolbar" id="filters">
     <button data-filter="all" aria-pressed="true">全部</button>
     <button data-filter="待處理" aria-pressed="false">待處理</button>
