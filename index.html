@@ -141,7 +141,7 @@ function render() {
     const title = rest.length ? rest.join("｜") : host;
     return `<tr data-id="${esc(it.id)}">
       <td class="name">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}
-        <div class="sub">${rest.length ? esc(host) + "　" : ""}<span class="badge ${it.type === "抽獎" ? "draw" : "coupon"}">${esc(it.type)}</span> ${deadlineBadge(it)} ${eventBadge(it)}</div></td>
+        ${rest.length ? `<div class="sub">${esc(host)}</div>` : ""}<div class="sub"><span class="badge ${it.type === "抽獎" ? "draw" : "coupon"}">${esc(it.type)}</span> ${deadlineBadge(it)} ${eventBadge(it)}</div></td>
       <td class="dates">${[it.start_date, it.end_date].filter(Boolean).map(esc).join("<br>")}</td>
       <td><div>${esc(it.content || "")}</div><div class="prize">${esc(it.prize || "")}</div></td>
       <td class="dates">${dateVal ? esc(dateVal) + "<br>" : ""}${esc(method)}</td>
