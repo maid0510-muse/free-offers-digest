@@ -112,6 +112,8 @@ function visible(it) {
   if (!showHidden && ["略過","銘謝惠顧"].includes(note)) return false;
   if (filter === "待處理" && note !== "") return false;
   if (filter === "重複" && note !== "重複") return false;
+  if (filter === "今日開獎" && !(it.type === "抽獎" && it.draw_date === todayStr())) return false;
+  if (filter === "即將截止") { const d = daysLeft(it.end_date); if (d === null || d < 0 || d > 3 || !["","重複"].includes(note)) return false; }
   if ((filter === "抽獎" || filter === "優惠券") && it.type !== filter) return false;
   if (query && !`${it.name} ${it.content||""} ${it.prize||""}`.toLowerCase().includes(query)) return false;
   return true;
@@ -126,10 +128,18 @@ function render() {
   document.getElementById("conclusion").textContent =
     `共 ${all.length} 項（抽獎 ${draws}、優惠券 ${all.length - draws}），最後更新 ${data.updated || ""}`;
   document.getElementById("stats").innerHTML =
-    `<span class="chip${blank ? " warn" : ""}">待處理 <b>${blank}</b></span>` +
-    `<span class="chip">重複 <b>${repeat}</b></span>` +
-    `<span class="chip${todayDraw ? " bad" : ""}">今日開獎 <b>${todayDraw}</b></span>` +
-    `<span class="chip${soon ? " warn" : ""}">3 天內截止 <b>${soon}</b></span>`;
+    `<button class="chip${blank ? " warn" : ""}" data-stat="待處理" aria-pressed="${filter === "待處理"}">待處理 <b>${blank}</b></button>` +
+    `<button class="chip" data-stat="重複" aria-pressed="${filter === "重複"}">重複 <b>${repeat}</b></button>` +
+    `<button class="chip${todayDraw ? " bad" : ""}" data-stat="今日開獎" aria-pressed="${filter === "今日開獎"}">今日開獎 <b>${todayDraw}</b></button>` +
+    `<button class="chip${soon ? " warn" : ""}" data-stat="即將截止" aria-pressed="${filter === "即將截止"}">3 天內截止 <b>${soon}</b></button>`;
+  for (const btn of document.querySelectorAll("#stats button[data-stat]")) {
+    btn.addEventListener("click", () => {
+      filter = filter === btn.dataset.stat ? "all" : btn.dataset.stat;
+      for (const b of document.querySelectorAll("#filters button[data-filter]"))
+        b.setAttribute("aria-pressed", b.dataset.filter === filter);
+      render();
+    });
+  }
   const items = sortItems(all).filter(visible);
   if (!items.length) { document.getElementById("content").innerHTML = `<div class="empty">沒有符合條件的項目</div>`; return; }
   const rows = items.map(it => {
