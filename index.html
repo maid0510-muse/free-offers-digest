@@ -39,6 +39,7 @@
   .badge.urgent { color:var(--bad); border-color:var(--bad); font-weight:700; }
   .badge.soon { color:var(--warn); border-color:var(--warn); }
   .badge.today { color:var(--bad); border-color:var(--bad); font-weight:700; }
+  .badge.done { color:var(--muted); }
   .dates { white-space:nowrap; font-size:13px; }
   .prize { border-top:1px dashed var(--border); margin-top:6px; padding-top:6px; }
   select, input[type="date"], input[type="text"] { font:inherit; font-size:13px; width:100%; max-width:100%; }
@@ -98,9 +99,14 @@ function deadlineBadge(it) {
   return `<span class="badge">剩 ${d} 天</span>`;
 }
 function eventBadge(it) {
-  const dateVal = it.type === "抽獎" ? it.draw_date : it.expiry_date;
-  if (dateVal !== todayStr()) return "";
-  return `<span class="badge today">${it.type === "抽獎" ? "今日開獎" : "今日到期"}</span>`;
+  if (it.type === "抽獎") {
+    if (!it.draw_date) return "";
+    if (it.draw_date === todayStr()) return `<span class="badge today">今日開獎</span>`;
+    if (it.draw_date < todayStr()) return `<span class="badge done">已開獎</span>`;
+    return "";
+  }
+  if (it.expiry_date !== todayStr()) return "";
+  return `<span class="badge today">今日到期</span>`;
 }
 function sortItems(items) {
   return [...items].sort((a,b) =>
@@ -114,6 +120,7 @@ function visible(it) {
   if (filter === "待處理" && note !== "") return false;
   if (filter === "重複" && note !== "重複") return false;
   if (filter === "今日開獎" && !(it.type === "抽獎" && it.draw_date === todayStr())) return false;
+  if (filter === "已開獎" && !(it.type === "抽獎" && it.draw_date && it.draw_date < todayStr())) return false;
   if (filter === "即將截止") { const d = daysLeft(it.end_date); if (d === null || d < 0 || d > 3 || !["","重複"].includes(note)) return false; }
   if ((filter === "抽獎" || filter === "優惠券") && it.type !== filter) return false;
   if (query && !`${it.name} ${it.content||""} ${it.prize||""}`.toLowerCase().includes(query)) return false;
@@ -125,6 +132,7 @@ function render() {
   const blank = all.filter(i => noteOf(i) === "").length;
   const repeat = all.filter(i => noteOf(i) === "重複").length;
   const todayDraw = all.filter(i => i.type === "抽獎" && i.draw_date === today && !["略過","銘謝惠顧"].includes(noteOf(i))).length;
+  const doneDraw = all.filter(i => i.type === "抽獎" && i.draw_date && i.draw_date < today && !["略過","銘謝惠顧"].includes(noteOf(i))).length;
   const soon = all.filter(i => { const d = daysLeft(i.end_date); return d !== null && d >= 0 && d <= 3 && ["","重複"].includes(noteOf(i)); }).length;
   document.getElementById("conclusion").textContent =
     `共 ${all.length} 項（抽獎 ${draws}、優惠券 ${all.length - draws}），最後更新 ${data.updated || ""}`;
@@ -132,6 +140,7 @@ function render() {
     `<button class="chip${blank ? " warn" : ""}" data-stat="待處理" aria-pressed="${filter === "待處理"}">待處理 <b>${blank}</b></button>` +
     `<button class="chip" data-stat="重複" aria-pressed="${filter === "重複"}">重複 <b>${repeat}</b></button>` +
     `<button class="chip${todayDraw ? " bad" : ""}" data-stat="今日開獎" aria-pressed="${filter === "今日開獎"}">今日開獎 <b>${todayDraw}</b></button>` +
+    `<button class="chip" data-stat="已開獎" aria-pressed="${filter === "已開獎"}">已開獎 <b>${doneDraw}</b></button>` +
     `<button class="chip${soon ? " warn" : ""}" data-stat="即將截止" aria-pressed="${filter === "即將截止"}">3 天內截止 <b>${soon}</b></button>`;
   for (const btn of document.querySelectorAll("#stats button[data-stat]")) {
     btn.addEventListener("click", () => {
