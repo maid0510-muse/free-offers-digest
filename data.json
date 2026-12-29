@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 10:56",
+ "updated": "2026-12-29 10:57",
  "items": [
   {
    "id": "hpa-meat-battle",
@@ -195,7 +195,7 @@
    "url": "https://www.cna.com.tw/postwrite/chi/452522",
    "start_date": "2026-12-15",
    "end_date": "2027-01-17",
-   "draw_date": "2026-12-18",
+   "draw_date": "2027-02-18",
    "expiry_date": null,
    "draw_method": "簡訊或 LINE 通知",
    "claim_method": "",
@@ -648,23 +648,6 @@
    ]
   },
   {
-   "id": "farglory-line-december",
-   "name": "遠雄房地產｜官方LINE 十二拾光・感謝有你問卷抽獎",
-   "type": "抽獎",
-   "url": "https://www.farglory-realty.com.tw/activity-report/%e9%81%a0%e9%9b%84%e6%88%bf%e5%9c%b0%e7%94%a2-%e5%ae%98%e6%96%b9line-%e5%8d%81%e4%ba%8c%e6%8b%be%e5%85%89%e3%83%bb%e6%84%9f%e8%ac%9d%e6%9c%89%e4%bd%a0/",
-   "start_date": "2026-12-22",
-   "end_date": "2026-12-28",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "活動頁面或系統即時顯示",
-   "claim_method": "",
-   "content": "加入遠雄房地產官方LINE好友（新舊好友皆可），完成指定問卷及手機驗證，獲得1次即時抽獎機會；每人限參加1次。",
-   "prize": "LINE POINTS 5,000點1組、100點301組、5點910組，共1,212組",
-   "note": [
-    "銘謝惠顧"
-   ]
-  },
-  {
    "id": "nidin-xmas-cross-coupon",
    "name": "你訂｜省誕節跨界省隊友優惠券免費領",
    "type": "優惠券",
@@ -697,6 +680,36 @@
    "note": [
     "略過"
    ]
+  },
+  {
+   "id": "locknlock-yearend-2026",
+   "name": "樂扣樂扣LOCK&LOCK｜2026感謝名單 年末抽獎",
+   "type": "抽獎",
+   "url": "https://facebook.com/100064292695698/posts/pfbid028f4zNNiLvYocwZ4MDx2yh7s3g8vSd7fNsDf8MEvXx1e2uM4WhcA5in8RNQ5v1XWel/",
+   "start_date": null,
+   "end_date": "2027-01-08",
+   "draw_date": "2027-01-11",
+   "expiry_date": null,
+   "draw_method": "Facebook貼文留言公布",
+   "claim_method": "",
+   "content": "於活動貼文留言寫下想感謝的人和原因，並填寫想抽中的樂扣樂扣官網商品；FB抽2位、IG抽2位。",
+   "prize": "留言中填寫的樂扣樂扣官網商品1件（FB 2名、IG 2名）",
+   "note": []
+  },
+  {
+   "id": "hpa-crossyear-puzzle",
+   "name": "國民健康署｜跨年拼圖 LINE抽好禮",
+   "type": "抽獎",
+   "url": "https://facebook.com/100064693776228/posts/pfbid0yMgRGASMsNDmYCBnQg3842xrFVkRoZ2DHkKzi7drhCwcR8JjnGwHqDcbAN8oHoVWl/",
+   "start_date": "2026-12-28",
+   "end_date": "2027-01-01",
+   "draw_date": null,
+   "expiry_date": null,
+   "draw_method": "",
+   "claim_method": "",
+   "content": "加入國民健康署LINE官方帳號（https://lin.ee/NoF7SVE），點擊圖片上的正確拼圖，完成跨年拼圖即可參加抽獎。",
+   "prize": "500元全家禮物卡，抽10份",
+   "note": []
   }
  ]
 }
