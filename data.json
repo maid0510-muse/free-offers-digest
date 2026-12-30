@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 10:57",
+ "updated": "2026-12-30 10:56",
  "items": [
   {
    "id": "hpa-meat-battle",
@@ -490,23 +490,6 @@
    "claim_method": "",
    "content": "追蹤「大玩台中」Facebook粉絲專頁，按讚活動貼文，留言「我的聖誕節必聽神曲是〈歌名〉」並標註2位好友。",
    "prize": "KINYO迷你K歌藍牙小喇叭（附2支無線麥克風）1名、行動電源1名、手持風扇1名",
-   "note": [
-    "略過"
-   ]
-  },
-  {
-   "id": "yoxi-winter-solstice-coupon",
-   "name": "yoxi｜冬至限定優惠碼「吃湯圓」領搭車金",
-   "type": "優惠券",
-   "url": "https://www.yoxi.app/promotion/1134",
-   "start_date": "2026-12-18",
-   "end_date": "2026-12-22",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "",
-   "claim_method": "yoxi App優惠券頁面輸入優惠碼【吃湯圓】領取（每會員限領一次）",
-   "content": "於yoxi App「優惠券」頁面輸入優惠碼【吃湯圓】領取，每位會員限領一次。使用條件：須以yoxi App派遣叫車並綁定信用卡支付，現金、企業簽單及第三方電子支付不適用；單次最多用一張、不得併用；適用yoxi台灣營運範圍（含新竹等縣市）；歸戶後7天內有效。",
-   "prize": "最高單張100元yoxi搭車金（實際面額依領取結果為準）",
    "note": [
     "略過"
    ]
