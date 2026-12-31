@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 10:56",
+ "updated": "2026-12-31 10:56",
  "items": [
   {
    "id": "hpa-meat-battle",
@@ -172,23 +172,6 @@
    ]
   },
   {
-   "id": "chiayi-line-pendant",
-   "name": "嘉義縣文化觀光局 慢遊嘉義｜LINE好友抽25週年黑膠唱片吊飾",
-   "type": "抽獎",
-   "url": "https://www.cna.com.tw/postwrite/chi/452792",
-   "start_date": "2026-12-14",
-   "end_date": "2026-12-16",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "以慢遊嘉義LINE官方帳號為準",
-   "claim_method": "",
-   "content": "加入「慢遊嘉義」LINE官方帳號（ID：@chiayitravel），於開放期間在LINE內參加線上抽獎；限LINE好友。另2027/01/01阿里山日出印象音樂會現場有LINE好友抽獎，須親自到場。",
-   "prize": "阿里山日出印象音樂會25週年限定黑膠唱片吊飾40名",
-   "note": [
-    "略過"
-   ]
-  },
-  {
    "id": "chiayi-ai-survey-points",
    "name": "嘉義縣政府 慢遊嘉義｜AI遊程與智慧觀光問卷抽LINE POINTS",
    "type": "抽獎",
@@ -305,23 +288,6 @@
    "prize": "500 mo幣，共60名",
    "note": [
     "已參加"
-   ]
-  },
-  {
-   "id": "funit-car-free-travel",
-   "name": "好好玩FUNIT｜#無車旅行曬照週週抽禮券",
-   "type": "抽獎",
-   "url": "https://gofunit.com/car-free-travel-event/",
-   "start_date": "2026-12-02",
-   "end_date": "2026-12-29",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "活動頁公布、Email通知",
-   "claim_method": "",
-   "content": "以公開IG或Threads帳號發布搭乘大眾運輸的照片貼文（舊照片可，限時動態不列入），加上#無車旅行並標註@funit_tw，於發文當週至活動頁填寫表單；可發多篇提高機會，禮券每組Email每週限領1份。",
-   "prize": "統一集團電子禮券2,000元每週5份（共20份）、50元每週200份（共800份）；造型悠遊卡每週按讚前15名（共60份）",
-   "note": [
-    "略過"
    ]
   },
   {
@@ -697,6 +663,36 @@
    "note": [
     "銘謝惠顧"
    ]
+  },
+  {
+   "id": "linetoday-newyear2027",
+   "name": "LINE TODAY｜羊羊得意迎2027 釘選分類任務抽抱枕",
+   "type": "抽獎",
+   "url": "https://today.line.me/tw/v3/article/oqGvPKw",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-13",
+   "draw_date": "2027-01-13",
+   "expiry_date": null,
+   "draw_method": "2027/01/13 19:00前於 Facebook／Instagram 原活動貼文留言處公布",
+   "claim_method": "",
+   "content": "FB：追蹤 LINE TODAY Taiwan 粉專，於 LINE TODAY 分類頻道釘選主題並截圖，在活動貼文標記2位好友、附截圖留言；IG：追蹤 LINE TODAY 官方 Instagram，分享活動貼文至限時動態，在活動貼文標記2位好友留言釘選的分類。FB與IG可同時參加，每平台每帳號一次獲獎機會。寄送限台灣本島、澎湖、金門、馬祖。",
+   "prize": "FB：LINE FRIENDS 熊大變變變抱枕（市值990元）12名；IG：莎莉變變變抱枕（市值990元）7名",
+   "note": []
+  },
+  {
+   "id": "iherb-yearend-2026",
+   "name": "iHerb｜年末抽獎 留言抽購物金",
+   "type": "抽獎",
+   "url": "https://www.instagram.com/p/DhkPdT0iA-Y/",
+   "start_date": "2026-12-30",
+   "end_date": "2027-01-07",
+   "draw_date": "2027-01-08",
+   "expiry_date": null,
+   "draw_method": "2027/01/08公布，中獎者由官方 Instagram 私訊通知",
+   "claim_method": "",
+   "content": "追蹤 iHerb 台灣官方 Instagram @iherbchinese、按讚抽獎貼文、留言分享愛用好物並標記一位好友；不限留言次數，每次標記不同好友增加一次機會。獎品為購物金，使用時需於 iHerb 購物折抵，效期與限制依官方公告。",
+   "prize": "iHerb 購物金 US$10，共3名（使用需購物折抵）",
+   "note": []
   }
  ]
 }
