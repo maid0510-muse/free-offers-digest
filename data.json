@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 10:56",
+ "updated": "2027-01-01 10:57",
  "items": [
   {
    "id": "hpa-meat-battle",
@@ -76,9 +76,9 @@
    "url": "https://www.instagram.com/p/DgoJTJ8kjHA/",
    "start_date": "2026-12-07",
    "end_date": "2026-12-27",
-   "draw_date": "2027-01-11",
+   "draw_date": "2026-12-29",
    "expiry_date": null,
-   "draw_method": "活動截止後10個工作日內",
+   "draw_method": "Facebook公布中獎名單",
    "claim_method": "",
    "content": "追蹤調查局IG官方帳號並按讚，留言完成「經調查，＿＿一切乖乖！」造句；分享貼文可加倍機會，每帳號限參加一次。主辦單位不會私訊索取金融資訊。",
    "prize": "調查局聯名乖乖整箱（12包）50名",
@@ -223,23 +223,6 @@
    ]
   },
   {
-   "id": "eztravel-threads-buffet",
-   "name": "ezTravel 易遊網｜1212年終慶 Threads留言抽餐券",
-   "type": "抽獎",
-   "url": "https://www.threads.com/@eztravel.tw/post/Dgwrl6AH7XW",
-   "start_date": "2026-12-10",
-   "end_date": "2026-12-17",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "",
-   "claim_method": "",
-   "content": "追蹤易遊網Threads @eztravel.tw，於貼文標記1位好友並任意留言。",
-   "prize": "饗食天堂吃到飽餐券2組",
-   "note": [
-    "略過"
-   ]
-  },
-  {
    "id": "taipei-xmas2026-stamp",
    "name": "臺北市商業處｜2026繽紛耶誕玩台北 LINE集章抽獎",
    "type": "抽獎",
@@ -320,23 +303,6 @@
    "claim_method": "",
    "content": "追蹤好室HOUSING IG、按讚貼文，留言標記2位好友並加上#好室HOUSING；可重複留言但須標記不同好友，贈品限寄台灣本島。",
    "prize": "東芝TOSHIBA澄系列LED燈泡11.8W自然光4顆，共2名",
-   "note": [
-    "略過"
-   ]
-  },
-  {
-   "id": "samsung-christmas-wow",
-   "name": "台灣三星電子｜聖誕好禮襪襪 WOW LINE遊戲抽獎",
-   "type": "抽獎",
-   "url": "https://www.samsung.com/tw/news/eventlist/2026-12-line-members-event/",
-   "start_date": "2026-12-15",
-   "end_date": "2026-12-31",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "活動頁即時顯示、LINE官方帳號通知領獎",
-   "claim_method": "",
-   "content": "加入台灣三星電子LINE官方帳號並綁定三星帳號，至活動頁參與遊戲即時抽獎，基本1次機會；邀請好友完成加入與綁定，每成功1位加5次機會。每人限中獎一次。活動頁：https://samsung.pse.is/20261215LINEgame；購物金獎品使用須消費結帳且單筆金額須高於面額。",
-   "prize": "Galaxy Z Fold8 256G 1台、Music Studio 7 LS70H音響3台、三星智慧館購物金1,000元500份、三星商城購物金1,000元500份、LINE POINTS 50點3,000份（機率抽獎，送完為止）",
    "note": [
     "略過"
    ]
@@ -552,7 +518,7 @@
    "url": "https://facebook.com/100064292935337/posts/pfbid0DAjds1m1XndfxXZWsvJUeS1b72MLRTEfo7WHoASN7tiX6wnA5kziXCMT5wYBZf12l/",
    "start_date": "2026-12-24",
    "end_date": "2026-12-26",
-   "draw_date": null,
+   "draw_date": "2026-12-31",
    "expiry_date": null,
    "draw_method": "Facebook公布得獎名單、留言區個別通知",
    "claim_method": "",
@@ -697,6 +663,21 @@
    "note": [
     "略過"
    ]
+  },
+  {
+   "id": "weare-newyearseve-2027",
+   "name": "台灣好戲 Fanpokka粉絲通行證｜WE ARE我們的除夕夜 4題問答抽演唱會門票",
+   "type": "抽獎",
+   "url": "https://facebook.com/100063915193220/posts/pfbid0yHrr3FDkaCC2QNWxrZQD71YDPeGtLpXCB6BwqajkB1MPWWqv598rDQ3VcZY9XtfEl/",
+   "start_date": null,
+   "end_date": "2027-01-03",
+   "draw_date": null,
+   "expiry_date": null,
+   "draw_method": "官方 LINE 訊息通知得獎",
+   "claim_method": "",
+   "content": "加入 Fanpokka 粉絲通行證官方 LINE 好友，於聊天室輸入【除夕】並完成四題問答取得抽獎資格（限手機開啟活動連結：https://liff.line.me/2007057346-ECzE60Ew/vUtvuO）；演唱會 2027/01/09 18:00－22:00 於台北流行音樂中心。",
+   "prize": "《2027 WE ARE 我們的除夕夜》演唱會門票（名額官方未標示）",
+   "note": []
   }
  ]
 }
