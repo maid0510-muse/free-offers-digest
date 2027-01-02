@@ -1,23 +1,6 @@
 {
- "updated": "2027-01-01 10:57",
+ "updated": "2027-01-02 10:57",
  "items": [
-  {
-   "id": "hpa-meat-battle",
-   "name": "國民健康署｜肉肉爭奪戰 LINE答題抽獎",
-   "type": "抽獎",
-   "url": "https://facebook.com/100064693776228/posts/pfbid0E4PG6eEbYMXzCnp2B1dsnseXSPzSmQucnVfWKNFNgHUb2qumtF4eebjLw4aawjybl/",
-   "start_date": "2026-12-11",
-   "end_date": "2026-12-18",
-   "draw_date": null,
-   "expiry_date": null,
-   "draw_method": "",
-   "claim_method": "",
-   "content": "加入國民健康署LINE官方帳號，點圖文選單「活動詳情」，看影片後點選正確答案；每人限得1份。LINE入口：https://lin.ee/NoF7SVE",
-   "prize": "全家500元禮物卡 10份",
-   "note": [
-    "銘謝惠顧"
-   ]
-  },
   {
    "id": "taichung-epson",
    "name": "漾台中｜2026台中耶誕嘉年華留言抽投影機",
@@ -680,6 +663,21 @@
    "note": [
     "略過"
    ]
+  },
+  {
+   "id": "momo-newyear-luck-2027",
+   "name": "momo購物網｜2027進化開運抽$999",
+   "type": "抽獎",
+   "url": "https://www.momoshop.com.tw/edm/cmmedm.jsp?lpn=O7ylWmGBfH4&n=1",
+   "start_date": "2027-01-01",
+   "end_date": "2027-01-11",
+   "draw_date": null,
+   "expiry_date": null,
+   "draw_method": "即時抽獎，mo點／折價券立即歸戶",
+   "claim_method": "",
+   "content": "momo會員參加進化開運抽，每位會員每時段限玩一次，免消費；mo點與折價券於活動當下立即歸戶，使用時需於momo購物折抵，效期至2027/01/11。",
+   "prize": "最高999元mo點或折價券（立即歸戶，效期至2027/01/11，使用需購物折抵）",
+   "note": []
   }
  ]
 }
